@@ -1,0 +1,269 @@
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── Screen primitives ────────────────────────────────────────────────────── */
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+.screen.active { display: flex; }
+
+/* ── Setup screen ─────────────────────────────────────────────────────────── */
+#setup-screen {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #111 0%, #000 100%);
+}
+
+.setup-card {
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 2.4rem 2.8rem;
+  width: min(420px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.live-badge {
+  background: #e52222;
+  color: #fff;
+  animation: pulse-badge 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.setup-desc {
+  color: #aaa;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.setup-detail {
+  background: #1e1e1e;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+.detail-row span { color: #777; }
+.detail-row strong { color: #e0e0e0; }
+
+#start-btn {
+  background: #e52222;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+#start-btn:hover  { background: #c81010; }
+#start-btn:active { transform: scale(0.97); }
+
+.setup-back {
+  color: #666;
+  font-size: 0.85rem;
+  text-decoration: none;
+  text-align: center;
+  transition: color 0.15s;
+}
+.setup-back:hover { color: #ccc; }
+
+/* ── Camera screen ────────────────────────────────────────────────────────── */
+#camera-screen {
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Full-bleed mirrored webcam */
+#camera {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);  /* mirror — feels natural like a selfie camera */
+}
+
+/* ── HUD ──────────────────────────────────────────────────────────────────── */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.2rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+  z-index: 20;
+}
+
+.hud-btn {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s;
+}
+.hud-btn:hover { background: rgba(255,255,255,0.28); }
+
+.stop-btn {
+  background: rgba(229, 34, 34, 0.7);
+  border-color: rgba(229, 34, 34, 0.9);
+}
+.stop-btn:hover { background: rgba(229, 34, 34, 0.9); }
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+}
+.status-badge.live  { background: rgba(229,34,34,0.75); }
+.status-badge.error { background: rgba(200,90,0,0.75); }
+
+.lang-pill {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+}
+
+/* ── Subtitle overlay ─────────────────────────────────────────────────────── */
+#subtitle-overlay {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.sub {
+  max-width: 100%;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  text-align: center;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.sub.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sub-es {
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+  letter-spacing: 0.2px;
+}
+
+.sub-en {
+  font-size: clamp(0.9rem, 2.2vw, 1.15rem);
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  background: rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ── Bottom bar ───────────────────────────────────────────────────────────── */
+#bottom-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.4rem 1rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  z-index: 20;
+}
+
+#mic-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Animated mic pulse dot */
+.dot-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e52222;
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1);   opacity: 1;   }
+  50%       { transform: scale(1.5); opacity: 0.5; }
+}
+
+#chunk-timer {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.55);
+}
+#timer-val {
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+}

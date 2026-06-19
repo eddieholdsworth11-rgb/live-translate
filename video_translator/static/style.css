@@ -65,6 +65,24 @@ header {
   margin-left: auto;
 }
 
+.live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(229,34,34,0.75);
+  border: 1px solid rgba(229,34,34,0.9);
+  border-radius: 8px;
+  padding: 5px 12px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.live-link:hover { background: rgba(229,34,34,1); }
+
 /* ── Upload view ─────────────────────────────────────────────────────────── */
 #upload-view {
   align-items: center;

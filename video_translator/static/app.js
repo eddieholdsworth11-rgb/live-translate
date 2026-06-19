@@ -107,9 +107,14 @@ function startPlayerView(jobId, videoUrl) {
   videoDuration = 0;
   segmentItems.innerHTML = '';
 
-  // Load video
+  // Load video and auto-play as soon as the browser has enough data.
+  // This starts playback at the same moment the server begins processing,
+  // so the real-time gate on the server stays in sync with what you see.
   videoPlayer.src = videoUrl;
   videoPlayer.load();
+  videoPlayer.addEventListener('canplay', () => {
+    videoPlayer.play().catch(() => {}); // browsers may block without gesture
+  }, { once: true });
 
   // Show player view
   uploadView.classList.remove('active');
@@ -151,6 +156,10 @@ function handleMessage(msg) {
 
     case 'status':
       setStatus('active', msg.message);
+      break;
+
+    case 'chunk':
+      setStatus('active', `Processing ${msg.window}…`);
       break;
 
     case 'segment':

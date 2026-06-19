@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveTranslate — Live Camera</title>
+  <link rel="stylesheet" href="/static/live.css" />
+</head>
+<body>
+
+  <!-- ── Setup screen ─────────────────────────────────────────────────────── -->
+  <div id="setup-screen" class="screen active">
+    <div class="setup-card">
+      <div class="logo">LiveTranslate <span class="badge live-badge">Live</span></div>
+      <p class="setup-desc">
+        Speak in <strong>English</strong> — your words appear on screen in
+        English and Spanish in real time, like a live closed-caption feed.
+      </p>
+      <div class="setup-detail">
+        <div class="detail-row"><span>Source</span><strong>English (EN)</strong></div>
+        <div class="detail-row"><span>Translation</span><strong>Spanish (ES)</strong></div>
+        <div class="detail-row"><span>Chunk size</span><strong>4 s windows</strong></div>
+      </div>
+      <button id="start-btn">Allow Camera &amp; Mic</button>
+      <a href="/" class="setup-back">← Back to video upload</a>
+    </div>
+  </div>
+
+  <!-- ── Camera screen ────────────────────────────────────────────────────── -->
+  <div id="camera-screen" class="screen">
+
+    <!-- Top HUD -->
+    <div id="hud">
+      <button id="stop-btn" class="hud-btn stop-btn">⏹ Stop</button>
+      <div id="status-badge" class="status-badge">● Connecting…</div>
+      <div class="lang-pill">EN → ES</div>
+    </div>
+
+    <!-- Webcam feed -->
+    <video id="camera" autoplay muted playsinline></video>
+
+    <!-- Subtitle overlay -->
+    <div id="subtitle-overlay">
+      <!-- English — what you actually said -->
+      <div id="sub-en" class="sub sub-en"></div>
+      <!-- Spanish — translation -->
+      <div id="sub-es" class="sub sub-es"></div>
+    </div>
+
+    <!-- Bottom status bar -->
+    <div id="bottom-bar">
+      <div id="mic-indicator">
+        <div class="dot-pulse"></div>
+        <span id="mic-status">Listening…</span>
+      </div>
+      <div id="chunk-timer">
+        Next send: <span id="timer-val">4</span>s
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/live.js"></script>
+</body>
+</html>
